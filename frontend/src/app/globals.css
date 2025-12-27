@@ -1,0 +1,150 @@
+:root {
+  --background: #141414;
+  /* Netflix/Dark Theme Standard */
+  --foreground: #ffffff;
+  --primary-red: #e50914;
+  /* Streaming Red */
+  --gray-dark: #1f1f1f;
+  --gray-light: #aaa;
+  --card-hover: #2f2f2f;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+/* This is CRITICAL for the card expansion */
+.movie-card-container:hover {
+  /* When hovered, we want this card's container to be on top of everything */
+  z-index: 100 !important;
+}
+
+/* The parent container of the cards must allow items to overlap */
+.horizontal-scroll-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ... existing css ... */
+
+.icon-btn-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.icon-btn-small:hover {
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- MOBILE RESPONSIVENESS UTILITIES --- */
+
+/* Hide on Desktop, Show on Mobile */
+.mobile-only {
+  display: none;
+}
+
+/* Hide on Mobile, Show on Desktop */
+.desktop-only {
+  display: flex;
+}
+
+/* Mobile Breakpoint (Phones & Tablets < 768px) */
+@media (max-width: 768px) {
+  .mobile-only {
+    display: flex; /* Or block depending on need */
+  }
+  
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Adjust Container Padding */
+  .main-container {
+    padding: 0 15px;
+  }
+
+  /* Fix Horizontal Scrollbar hiding on mobile */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hero Mobile Adjustments */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem !important; /* Smaller title */
+  }
+  .hero-desc {
+    font-size: 0.9rem !important;
+    -webkit-line-clamp: 3; /* Limit text lines */
+  }
+  .hero-container {
+    height: 60vh !important; /* Shorter height */
+  }
+}
+
+/* Force the video player to show the whole video, never crop */
+.video-js video {
+  object-fit: contain !important; 
+}
